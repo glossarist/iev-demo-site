@@ -15,7 +15,7 @@ jobs:
       name: ${{ github.ref == 'refs/heads/master' && 'production' || 'staging' }}
       url: ${{ github.ref == 'refs/heads/master' && 'https://iev.geolexica.org' || 'https://iev-staging.geolexica.org' }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - name: Setup prerequisites
         run: |
           sudo apt-get update
@@ -26,12 +26,12 @@ jobs:
           sudo snap install aws-cli --classic
           sudo snap install node --classic --channel=10/stable
       - name: Use Ruby
-        uses: actions/setup-ruby@v1
+        uses: ruby/setup-ruby@v1
         with:
           ruby-version: '2.6'
           bundler-cache: true
       - name: Use Node
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v7
         with:
           node-version: '10.x'
       - name: Setup npm
